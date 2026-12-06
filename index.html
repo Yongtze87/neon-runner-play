@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#07040d" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>Neon Runner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23ff2a1a'/%3E%3Cpath d='M16 10 22 16 16 22 10 16z' fill='%2338e8ff'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-CzpgcFoH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BWZGJpLP.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<!-- SVG symbols -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-slash" viewBox="0 0 64 64">
+      <path d="M12 52 L46 10 L52 12 L18 54 Z" fill="currentColor"/>
+      <path d="M44 8 L56 4 L52 16 Z" fill="currentColor"/>
+      <path d="M8 56 L14 50 L18 54 L12 60 Z" fill="currentColor" opacity=".7"/>
+      <path d="M6 30 C14 12 34 4 54 8 C36 10 20 18 12 34 Z" fill="currentColor" opacity=".55"/>
+      <path d="M30 60 L36 50 L40 58 L46 46 L48 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="bevel" opacity=".8"/>
+    </symbol>
+    <symbol id="i-jump" viewBox="0 0 64 64">
+      <path d="M32 6 L48 22 L41 22 L32 13 L23 22 L16 22 Z" fill="currentColor"/>
+      <path d="M32 20 L46 34 L40 34 L32 26 L24 34 L18 34 Z" fill="currentColor" opacity=".7"/>
+      <path d="M14 50 L26 50 L30 44 L34 44 L38 50 L50 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="bevel"/>
+      <path d="M10 57 L54 57" stroke="currentColor" stroke-width="2" opacity=".5"/>
+    </symbol>
+    <symbol id="i-nitro" viewBox="0 0 64 64">
+      <path d="M36 4 L14 36 L28 36 L22 60 L50 24 L35 24 L42 4 Z" fill="currentColor"/>
+      <path d="M8 22 L20 22 M4 30 L14 30 M10 38 L16 38" stroke="currentColor" stroke-width="2.5" opacity=".7"/>
+    </symbol>
+    <symbol id="i-emblem" viewBox="0 0 64 64">
+      <path d="M32 6 L54 19 L54 45 L32 58 L10 45 L10 19 Z" fill="none" stroke="currentColor" stroke-width="3.5"/>
+      <path d="M32 18 L44 25 L44 39 L32 46 L20 39 L20 25 Z M20 25 L32 32 L44 25 M32 32 L32 46" fill="none" stroke="currentColor" stroke-width="3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="ui">
+  <!-- loading -->
+  <section id="loading" class="screen show">
+    <div class="load-box">
+      <div class="load-title">NEON<b>RUNNER</b></div>
+      <div class="load-bar"><i id="load-fill"></i></div>
+      <div class="load-text"><span id="load-label">BOOTING RUNNER</span><span id="load-pct">0%</span></div>
+    </div>
+  </section>
+
+  <!-- title -->
+  <section id="title" class="screen">
+    <div class="db-tag">NEON RUNNER // RUN DATABASE</div>
+    <div class="panel title-panel">
+      <header><span>NEON RUNNER</span><em>TRACK 01</em></header>
+      <div class="panel-body">
+        <h1 class="track-name">GLITCH CITY<small>// BUG SWEEP CIRCUIT</small></h1>
+        <dl class="specs">
+          <div><dt>LENGTH</dt><dd>2.64<small>KM</small></dd></div>
+          <div><dt>TARGETS</dt><dd id="spec-targets">23</dd></div>
+          <div><dt>BEST</dt><dd id="spec-best">--:--.--</dd></div>
+        </dl>
+        <ul class="howto">
+          <li><b>STEER</b>drag the left side</li>
+          <li><b>ATTACK</b>as the ring closes on a target: dash + nitro charge</li>
+          <li><b>NITRO</b>full bar &rarr; +100% speed for 2.5s</li>
+          <li><b>PADS</b>+50% for 2.5s, stacks with nitro</li>
+        </ul>
+        <button id="btn-start" class="cta">START RUN<i></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <section id="hud" class="screen">
+    <div class="hud-tl">
+      <div class="emblem"><svg><use href="#i-emblem"/></svg></div>
+      <div class="tl-text">
+        <div class="tl-name">SWEEP RUN <b>「GLITCH CITY」</b></div>
+        <div class="segbar" id="segbar"></div>
+        <div class="tl-time">RUN TIME: <b id="hud-time">00:00.0</b></div>
+      </div>
+    </div>
+    <div class="hud-tc">
+      <div class="tc-label">DISTANCE</div>
+      <div class="tc-val"><b id="hud-dist">0</b>M</div>
+    </div>
+    <button class="hud-pause" id="btn-pause" aria-label="pause"><i></i><i></i></button>
+
+    <div class="comms" id="comms"><p id="comms-text"></p><div class="comms-face" id="comms-face"></div></div>
+
+    <div class="speedo"><b id="hud-speed">0</b><small>KM/H</small><em id="hud-boost"></em></div>
+    <div class="nitro-bar" id="nitro-bar"><i id="nitro-fill"></i><span class="ticks"></span><label id="nitro-label">NITRO</label></div>
+
+    <div class="judge" id="judge"></div>
+    <div class="chain" id="chain"></div>
+
+    <div class="stick" id="stick"><div class="stick-arc"></div><div class="stick-knob" id="stick-knob"></div></div>
+    <div class="pad-zone" id="pad-zone"></div>
+    <div class="btns">
+      <button class="btn btn-jump" id="btn-jump"><svg><use href="#i-jump"/></svg><span>JUMP</span></button>
+      <button class="btn btn-attack" id="btn-attack"><svg><use href="#i-slash"/></svg><span>ATTACK</span></button>
+      <button class="btn btn-nitro" id="btn-nitro"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="nitro-ring"/></svg><svg class="ico"><use href="#i-nitro"/></svg><span>NITRO</span></button>
+    </div>
+    <div class="countdown" id="countdown"></div>
+  </section>
+
+  <!-- pause -->
+  <section id="pause" class="screen">
+    <div class="panel pause-panel">
+      <header><span>PAUSED</span></header>
+      <div class="panel-body">
+        <button class="cta" id="btn-resume">RESUME<i></i></button>
+        <button class="cta ghost" id="btn-restart">RESTART</button>
+        <button class="cta ghost" id="btn-quit">TITLE</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- results -->
+  <section id="results" class="screen">
+    <div class="db-tag">NEON RUNNER // RUN DATABASE</div>
+    <div class="panel results-panel">
+      <header><span>RUN COMPLETE</span><em>GLITCH CITY</em></header>
+      <div class="panel-body">
+        <div class="res-head"><span>RANK</span><span>TARGETS</span><span>FINISH TIME</span></div>
+        <div class="res-row hi"><span id="res-rank">A</span><span id="res-targets">0/23</span><span id="res-time">00:00.00</span></div>
+        <div class="res-row" id="res-pb-row"><span>BEST</span><span></span><span id="res-best">--</span></div>
+        <div class="res-grid">
+          <div><dt>PERFECT</dt><dd id="res-perfect">0</dd></div>
+          <div><dt>GREAT</dt><dd id="res-great">0</dd></div>
+          <div><dt>GOOD</dt><dd id="res-good">0</dd></div>
+          <div><dt>MISS</dt><dd id="res-miss">0</dd></div>
+          <div><dt>NITRO</dt><dd id="res-nitro">0</dd></div>
+          <div><dt>PADS</dt><dd id="res-pads">0</dd></div>
+        </div>
+        <div class="res-chain"><dt>FINAL CHAIN</dt><dd id="res-chain"></dd></div>
+        <div class="res-btns">
+          <button class="cta" id="btn-again">RUN AGAIN<i></i></button>
+          <button class="cta ghost" id="btn-title">TITLE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="flash"></div>
+  <div id="finisher"><div class="fin-bars"></div><div class="fin-slash"></div><div class="fin-text">BUG CLEARED</div></div>
+  <div id="rotate"><div><svg viewBox="0 0 64 64"><rect x="18" y="8" width="28" height="48" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 40 A26 26 0 0 0 30 60" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 54 L31 60 L24 62" fill="none" stroke="currentColor" stroke-width="3"/></svg><p>ROTATE TO LANDSCAPE</p></div></div>
+</div>
+</body>
+</html>
