@@ -30,6 +30,7 @@ converted here to 16-bit PCM .wav (mono, 44.1 kHz) for the game.
 | sfx-go.wav | Interface Sounds / confirmation_001.ogg | 0.29 s | "GO!" after the countdown |
 | sfx-stumble.wav | Digital Audio / lowDown.ogg | 0.78 s | Stumble / tripping on a BUG wall |
 | sfx-victory.wav | Music Jingles / jingles_NES00.ogg | 1.76 s | Victory fanfare (chiptune jingle) |
+| sfx-tally-tick.wav | Interface Sounds / tick_004.ogg, leading 24 ms of silence trimmed (fix round 10) | 0.034 s | Results tally count-up tick (pitch rises on the TOTAL) |
 
 Perfect / Great / Good are distinct by construction: 3 tones vs 2 tones
 vs 1 tone, descending in pitch, so the player can tell them apart by ear.
