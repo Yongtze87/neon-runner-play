@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <title>Neon Runner</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23ff2a1a'/%3E%3Cpath d='M16 10 22 16 16 22 10 16z' fill='%2338e8ff'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-CME7LAmF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cw1TnOsx.css">
+  <script type="module" crossorigin src="./assets/index-F92JD4mJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-L58DlR2T.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -17,18 +17,32 @@
 <!-- SVG symbols -->
 <svg width="0" height="0" style="position:absolute">
   <defs>
+    <!-- tutorial round: the action buttons show a person doing the action -->
     <symbol id="i-slash" viewBox="0 0 64 64">
-      <path d="M12 52 L46 10 L52 12 L18 54 Z" fill="currentColor"/>
-      <path d="M44 8 L56 4 L52 16 Z" fill="currentColor"/>
-      <path d="M8 56 L14 50 L18 54 L12 60 Z" fill="currentColor" opacity=".7"/>
-      <path d="M6 30 C14 12 34 4 54 8 C36 10 20 18 12 34 Z" fill="currentColor" opacity=".55"/>
-      <path d="M30 60 L36 50 L40 58 L46 46 L48 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="bevel" opacity=".8"/>
+      <!-- a runner lunging forward with a sword raised up-right, slash arc behind -->
+      <path d="M27 3 C45 1 59 11 62 27 C55 15 44 8 30 8 Z" fill="currentColor" opacity=".5"/>
+      <path d="M38.5 21.5 L57 4 L60 7 L42.5 25.5 Z" fill="currentColor"/>
+      <path d="M34.5 19.5 L44.5 29.5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="18" cy="14" r="6.5" fill="currentColor"/>
+      <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 23 L27 38"/>
+        <path d="M23 25 L32 28 L39 24"/>
+        <path d="M21 25 L12 31"/>
+        <path d="M27 38 L39 44 L44 57"/>
+        <path d="M27 38 L18 48 L7 54"/>
+      </g>
     </symbol>
     <symbol id="i-jump" viewBox="0 0 64 64">
-      <path d="M32 6 L48 22 L41 22 L32 13 L23 22 L16 22 Z" fill="currentColor"/>
-      <path d="M32 20 L46 34 L40 34 L32 26 L24 34 L18 34 Z" fill="currentColor" opacity=".7"/>
-      <path d="M14 50 L26 50 L30 44 L34 44 L38 50 L50 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="bevel"/>
-      <path d="M10 57 L54 57" stroke="currentColor" stroke-width="2" opacity=".5"/>
+      <!-- a person in mid-jump: arms up, knees tucked, over a low bar -->
+      <circle cx="35" cy="9" r="6.5" fill="currentColor"/>
+      <g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M33 19 L29 33"/>
+        <path d="M34 20 L43 13 L47 3"/>
+        <path d="M32 20 L22 16 L17 6"/>
+        <path d="M29 33 L42 34 L39 46"/>
+        <path d="M29 33 L19 41 L24 50"/>
+      </g>
+      <path d="M8 60 H56" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".6"/>
     </symbol>
     <symbol id="i-nitro" viewBox="0 0 64 64">
       <path d="M36 4 L14 36 L28 36 L22 60 L50 24 L35 24 L42 4 Z" fill="currentColor"/>
@@ -69,7 +83,7 @@
           <li><b>NITRO</b>full bar &rarr; +100% speed for 2.5s</li>
           <li><b>PADS</b>+50% for 2.5s, stacks with nitro</li>
         </ul>
-        <div class="title-btns"><button id="btn-start" class="cta">START RUN<i></i></button><button class="mute-btn" id="btn-mute-title" aria-label="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/><path class="x" d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>SOUND ON</span></button></div>
+        <div class="title-btns"><button id="btn-tutorial" class="cta alt">TUTORIAL</button><button id="btn-start" class="cta">START RUN<i></i></button><button class="mute-btn" id="btn-mute-title" aria-label="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/><path class="x" d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>SOUND ON</span></button></div>
       </div>
     </div>
   </section>
@@ -91,6 +105,14 @@
     <button class="hud-pause" id="btn-pause" aria-label="pause"><i></i><i></i></button>
 
     <div class="comms" id="comms"><p id="comms-text"></p><div class="comms-face" id="comms-face"></div></div>
+
+    <!-- tutorial round: tutorial narration (tutorial steps + the finale's hand-over) -->
+    <div class="tut" id="tut">
+      <header><span>TUTORIAL <b id="tut-step">1/8</b></span><em id="tut-title">STEER</em></header>
+      <p id="tut-text"></p>
+      <div class="tut-do"><span class="tut-prompt" id="tut-prompt"></span><button class="cta tut-go" id="tut-go">RUN<i></i></button></div>
+      <div class="tut-clear" id="tut-clear">CLEAR</div>
+    </div>
 
     <div class="speedo"><b id="hud-speed">0</b><small>KM/H</small><em id="hud-boost"></em></div>
     <div class="nitro-bar" id="nitro-bar"><i id="nitro-fill"></i><span class="ticks"></span><label id="nitro-label">NITRO</label></div>
@@ -130,20 +152,22 @@
   <section id="results" class="screen">
     <div class="db-tag">NEON RUNNER // RUN DATABASE</div>
     <div class="panel results-panel">
-      <header><span>RUN COMPLETE</span><em>GLITCH CITY</em></header>
+      <header><span id="res-title">RUN COMPLETE</span><em id="res-sub">GLITCH CITY</em></header>
       <div class="panel-body">
         <div class="res-head"><span>RANK</span><span>TARGETS</span><span>FINISH TIME</span></div>
         <div class="res-row hi"><span id="res-rank">A</span><span id="res-targets">0/23</span><span id="res-time">00:00.00</span></div>
         <div class="res-row" id="res-pb-row"><span>BEST</span><span></span><span id="res-best">--</span></div>
-        <div class="res-grid">
-          <div><dt>PERFECT</dt><dd id="res-perfect">0</dd></div>
-          <div><dt>GREAT</dt><dd id="res-great">0</dd></div>
-          <div><dt>GOOD</dt><dd id="res-good">0</dd></div>
-          <div><dt>MISS</dt><dd id="res-miss">0</dd></div>
-          <div><dt>NITRO</dt><dd id="res-nitro">0</dd></div>
-          <div><dt>PADS</dt><dd id="res-pads">0</dd></div>
+        <!-- tutorial round: every line is count x points, summed into the total score -->
+        <div class="res-score">
+          <div class="sl"><dt>PERFECT</dt><span>&times;<b id="res-perfect">0</b></span><dd id="pt-perfect">0</dd></div>
+          <div class="sl"><dt>GREAT</dt><span>&times;<b id="res-great">0</b></span><dd id="pt-great">0</dd></div>
+          <div class="sl"><dt>GOOD</dt><span>&times;<b id="res-good">0</b></span><dd id="pt-good">0</dd></div>
+          <div class="sl"><dt>MISS</dt><span>&times;<b id="res-miss">0</b></span><dd id="pt-miss">0</dd></div>
+          <div class="sl"><dt>CHAIN &times;2</dt><span>&times;<b id="res-chainhits">0</b></span><dd id="pt-chain">0</dd></div>
+          <div class="sl"><dt>TIME BONUS</dt><span id="res-par">PAR 01:54</span><dd id="pt-time">0</dd></div>
         </div>
-        <div class="res-chain"><dt>FINAL CHAIN</dt><dd id="res-chain"></dd></div>
+        <div class="res-total"><dt>TOTAL SCORE</dt><dd id="res-total">0</dd></div>
+        <div class="res-extra"><span>NITRO <b id="res-nitro">0</b></span><span>PADS <b id="res-pads">0</b></span><span class="res-chain"><dt>FINAL CHAIN</dt><dd id="res-chain"></dd></span></div>
         <div class="res-btns">
           <button class="cta" id="btn-again">RUN AGAIN<i></i></button>
           <button class="cta ghost" id="btn-title">TITLE</button>
