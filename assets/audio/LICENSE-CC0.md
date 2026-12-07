@@ -23,7 +23,8 @@ converted here to 16-bit PCM .wav (mono, 44.1 kHz) for the game.
 | sfx-great.wav | Digital Audio / twoTone1.ogg | 0.72 s | "Great" feedback — 2 tones (mid) |
 | sfx-good.wav | Digital Audio / tone1.ogg | 0.68 s | "Good" feedback — 1 tone (lowest) |
 | sfx-nitro.wav | Sci-Fi Sounds / thrusterFire_000.ogg, trimmed 5.0 s → 1.5 s | 1.50 s | Nitro burst (ignition) |
-| sfx-speed-pad.wav | Digital Audio / powerUp1.ogg | 1.20 s | Speed pad / power-up |
+| sfx-speed-pad.wav | Sci-Fi Sounds / thrusterFire_003.ogg (band-swept whoosh) + spaceEngineSmall_000.ogg (Doppler fly-by), mixed by logs/fix7/tools/make-sfx.py (fix round 7; replaced powerUp1.ogg) | 0.95 s | Speed pad whoosh |
+| sfx-warning.wav | OpenGameArt, Juhani Junkala "512 retro sound effects" (CC0) / sfx_alarm_loop6.wav, played twice (fix round 7) | 1.02 s | Final-chain warning |
 | sfx-ui-button.wav | UI Audio / click1.ogg | 0.09 s | UI button click |
 | sfx-countdown.wav | Interface Sounds / bong_001.ogg | 0.12 s | Countdown tick (play 3× for 3-2-1) |
 | sfx-go.wav | Interface Sounds / confirmation_001.ogg | 0.29 s | "GO!" after the countdown |
