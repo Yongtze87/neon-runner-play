@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <title>Neon Runner</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23ff2a1a'/%3E%3Cpath d='M16 10 22 16 16 22 10 16z' fill='%2338e8ff'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-F92JD4mJ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-L58DlR2T.css">
+  <script type="module" crossorigin src="./assets/index-D7TJiQCU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-52r2uKs5.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -110,7 +110,7 @@
     <div class="tut" id="tut">
       <header><span>TUTORIAL <b id="tut-step">1/8</b></span><em id="tut-title">STEER</em></header>
       <p id="tut-text"></p>
-      <div class="tut-do"><span class="tut-prompt" id="tut-prompt"></span><button class="cta tut-go" id="tut-go">RUN<i></i></button></div>
+      <div class="tut-do"><span class="tut-prompt" id="tut-prompt"></span></div>
       <div class="tut-clear" id="tut-clear">CLEAR</div>
     </div>
 
@@ -132,6 +132,9 @@
       <button class="btn btn-attack" id="btn-attack"><svg><use href="#i-slash"/></svg><span>ATTACK</span></button>
       <button class="btn btn-nitro" id="btn-nitro"><svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="ring-bg"/><circle cx="60" cy="60" r="54" class="ring-fg" id="nitro-ring"/></svg><svg class="ico"><use href="#i-nitro"/></svg><span>NITRO</span></button>
     </div>
+    <!-- fix round 9: the tutorial continue button is a big standalone CTA at the bottom centre
+         (shown on prompt 'continue' steps via #tut.go ~ .tut-go), not an inline label in the narration -->
+    <button class="cta tut-go" id="tut-go">RUN<i></i></button>
     <div class="countdown" id="countdown"></div>
   </section>
 
