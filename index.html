@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <title>Neon Runner</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23ff2a1a'/%3E%3Cpath d='M16 10 22 16 16 22 10 16z' fill='%2338e8ff'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-C0J5q7q6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-KDg2T48A.css">
+  <script type="module" crossorigin src="./assets/index-CFdgZYZC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DNp5g3gt.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -91,6 +91,12 @@
         <div class="title-btns"><button id="btn-start" class="tf-btn tf-main"><span class="tf-face"><span class="tf-label">START RUN</span><i class="tf-chev"></i><i class="tf-chev"></i></span></button><button id="btn-tutorial" class="tf-btn tf-alt"><span class="tf-face"><span class="tf-label">TUTORIAL</span></span></button></div>
       </div>
     </div>
+    <!-- fix round 13: hunter select, left of the title runner (filled by main.js) -->
+    <div class="hunter-card" id="hunter-card">
+      <header><span>HUNTER</span><em>SELECT</em></header>
+      <button class="hs-opt" data-hunter="man" aria-pressed="false"><b>STREET HUNTER</b><small>READY</small></button>
+      <button class="hs-opt" data-hunter="fox" aria-pressed="false"><b>FOX HUNTER</b><small>TAP TO LOAD</small></button>
+    </div>
     <!-- fix round 12: scrolling tips ticker (filled from src/titlefx.js titleTips) -->
     <div class="tf-ticker" aria-hidden="true"><b>TIPS</b><div class="tf-track"><div class="tf-run" id="tf-run"></div></div></div>
   </section>
@@ -129,7 +135,7 @@
 
     <!-- fix round 7: final-chain border alert, and the cliff cue while a gap target is locked -->
     <div class="alert" id="alert"><i class="ab t"></i><i class="ab b"></i><i class="ab l"></i><i class="ab r"></i>
-      <div class="alert-banner"><small>WARNING</small><b>FINAL BREAKOUT</b><em>LAST CHAIN · 5 TARGETS · DON'T MISS</em></div></div>
+      <div class="alert-banner"><i class="alert-chev r"></i><small>WARNING</small><b>FINAL BREAKOUT</b><em>LAST CHAIN · 5 TARGETS · DON'T MISS</em><i class="alert-chev l"></i></div></div>
     <div class="cliffcue" id="cliffcue"><b>CLIFF AHEAD</b><em>HIT ATTACK TO DASH ACROSS</em></div>
 
     <div class="stick" id="stick"><div class="stick-arc"></div><div class="stick-knob" id="stick-knob"></div></div>
