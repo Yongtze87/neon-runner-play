@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <title>Neon Runner</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23ff2a1a'/%3E%3Cpath d='M16 10 22 16 16 22 10 16z' fill='%2338e8ff'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-CFdgZYZC.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DNp5g3gt.css">
+  <script type="module" crossorigin src="./assets/index-P9bQDIKN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Brp_zxaE.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -171,9 +171,19 @@
     <div class="panel results-panel">
       <header><span id="res-title">RUN COMPLETE</span><em id="res-sub">GLITCH CITY</em></header>
       <div class="panel-body">
-        <div class="res-head"><span>RANK</span><span>TARGETS</span><span>FINISH TIME</span></div>
-        <div class="res-row hi"><span id="res-rank">A</span><span id="res-targets">0/23</span><span id="res-time">00:00.00</span></div>
-        <div class="res-row" id="res-pb-row"><span>BEST</span><span></span><span id="res-best">--</span></div>
+        <!-- fix round 14: two contests, fastest clear (speed) and highest points -->
+        <div class="res-duel">
+          <div class="duel speed" id="duel-speed">
+            <dt>SPEED<small>CLEAR TIME</small></dt>
+            <div class="big"><span class="rk pending" id="res-speedrank">&middot;</span><dd id="res-time">00:00.00</dd></div>
+            <em>BEST <b id="res-best">--:--.--</b><span class="nb">NEW BEST</span></em>
+          </div>
+          <div class="duel points res-total" id="duel-points">
+            <dt>POINTS<small>TOTAL SCORE</small></dt>
+            <div class="big"><span class="rk pending" id="res-rank">&middot;</span><dd id="res-total">0</dd></div>
+            <em>BEST <b id="res-bestscore">--</b><span class="nb">NEW BEST</span></em>
+          </div>
+        </div>
         <!-- tutorial round: every line is count x points, summed into the total score -->
         <div class="res-score">
           <div class="sl"><dt>PERFECT</dt><span>&times;<b id="res-perfect">0</b></span><dd id="pt-perfect">0</dd></div>
@@ -181,10 +191,9 @@
           <div class="sl"><dt>GOOD</dt><span>&times;<b id="res-good">0</b></span><dd id="pt-good">0</dd></div>
           <div class="sl"><dt>MISS</dt><span>&times;<b id="res-miss">0</b></span><dd id="pt-miss">0</dd></div>
           <div class="sl"><dt>CHAIN &times;2</dt><span>&times;<b id="res-chainhits">0</b></span><dd id="pt-chain">0</dd></div>
-          <div class="sl"><dt>TIME BONUS</dt><span id="res-par">PAR 01:54</span><dd id="pt-time">0</dd></div>
+          <div class="sl"><dt>TIME BONUS</dt><span id="res-par">PAR 02:30</span><dd id="pt-time">0</dd></div>
         </div>
-        <div class="res-total"><dt>TOTAL SCORE</dt><dd id="res-total">0</dd></div>
-        <div class="res-extra"><span>NITRO <b id="res-nitro">0</b></span><span>PADS <b id="res-pads">0</b></span><span class="res-chain"><dt>FINAL CHAIN</dt><dd id="res-chain"></dd></span></div>
+        <div class="res-extra"><span>TARGETS <b id="res-targets">0/20</b></span><span>NITRO <b id="res-nitro">0</b></span><span>PADS <b id="res-pads">0</b></span><span class="res-chain"><dt>FINAL CHAIN</dt><dd id="res-chain"></dd></span></div>
         <div class="res-btns">
           <button class="cta" id="btn-again">RUN AGAIN<i></i></button>
           <button class="cta ghost" id="btn-title">TITLE</button>
