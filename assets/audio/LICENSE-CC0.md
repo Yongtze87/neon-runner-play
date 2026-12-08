@@ -24,7 +24,7 @@ converted here to 16-bit PCM .wav (mono, 44.1 kHz) for the game.
 | sfx-good.wav | Digital Audio / tone1.ogg | 0.68 s | "Good" feedback — 1 tone (lowest) |
 | sfx-nitro.wav | Sci-Fi Sounds / thrusterFire_000.ogg, trimmed 5.0 s → 1.5 s | 1.50 s | Nitro burst (ignition) |
 | sfx-speed-pad.wav | Digital Audio / phaserUp7.ogg, peak-normalised to -1 dBFS (fix round 16, Yong's pick; fix round 8 had made it a copy of phaseJump1, the jump sound; fix round 7's thrusterFire_003 + spaceEngineSmall_000 mix is gone) | 0.36 s | Speed pad boost (rising sweep) |
-| sfx-warning.wav | OpenGameArt, Juhani Junkala "512 retro sound effects" (CC0) / sfx_alarm_loop6.wav, played twice (fix round 7); fix round 16: 6 dB tanh saturation + 6 dB high shelf at 2 kHz, peak -1 dBFS (logs/fix16/tools/make-sfx.py) | 1.02 s | Final-chain warning |
+| sfx-warning.wav | **Original, synthesized for this project (fix round 17), dedicated CC0 1.0.** A two-tone hi-lo siren: 1.75 kHz / 2.26 kHz, 0.5 s each, 3 cycles, band-limited pulse with a 108 Hz buzz and 4 dB tanh drive, peak -1 dBFS (logs/fix17/tools/make-siren.py). No samples from any other recording are used: a Mega Man X4/X5 warning recording was only measured for its tone pair and alternation rate. Replaces the fix 7/16 Junkala sfx_alarm_loop6 (CC0) | 3.00 s | Final-chain warning |
 | sfx-ui-button.wav | UI Audio / click1.ogg | 0.09 s | UI button click |
 | sfx-countdown.wav | Interface Sounds / glass_001.ogg (fix round 16; was bong_001.ogg) | 0.28 s | Countdown tick (played 3× for 3-2-1, at rates 0.90 / 1.00 / 1.12) |
 | sfx-go.wav | Digital Audio / powerUp7.ogg, peak-normalised to -1 dBFS (fix round 16; was Interface Sounds / confirmation_001.ogg) | 0.52 s | "GO!" after the countdown |
