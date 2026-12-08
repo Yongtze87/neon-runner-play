@@ -16,18 +16,18 @@ converted here to 16-bit PCM .wav (mono, 44.1 kHz) for the game.
 
 | File | Source (Kenney pack / file) | Duration | Game moment |
 |---|---|---|---|
-| sfx-jump.wav | Digital Audio / phaseJump1.ogg | 0.47 s | Jump / leap |
+| sfx-jump.wav | Digital Audio / phaseJump1.ogg, peak-normalised to -1 dBFS (fix round 16) | 0.47 s | Jump / leap / launch |
 | sfx-slash.wav | RPG Audio / knifeSlice.ogg | 0.60 s | Sword slash (finisher / attack) |
 | sfx-target-hit.wav | Impact Sounds / impactMetal_medium_000.ogg | 0.27 s | Hitting a target / BUG wall |
 | sfx-perfect.wav | Digital Audio / threeTone1.ogg | 0.85 s | "Perfect" feedback — 3 ascending tones (highest) |
 | sfx-great.wav | Digital Audio / twoTone1.ogg | 0.72 s | "Great" feedback — 2 tones (mid) |
 | sfx-good.wav | Digital Audio / tone1.ogg | 0.68 s | "Good" feedback — 1 tone (lowest) |
 | sfx-nitro.wav | Sci-Fi Sounds / thrusterFire_000.ogg, trimmed 5.0 s → 1.5 s | 1.50 s | Nitro burst (ignition) |
-| sfx-speed-pad.wav | Sci-Fi Sounds / thrusterFire_003.ogg (band-swept whoosh) + spaceEngineSmall_000.ogg (Doppler fly-by), mixed by logs/fix7/tools/make-sfx.py (fix round 7; replaced powerUp1.ogg) | 0.95 s | Speed pad whoosh |
-| sfx-warning.wav | OpenGameArt, Juhani Junkala "512 retro sound effects" (CC0) / sfx_alarm_loop6.wav, played twice (fix round 7) | 1.02 s | Final-chain warning |
+| sfx-speed-pad.wav | Digital Audio / phaserUp7.ogg, peak-normalised to -1 dBFS (fix round 16, Yong's pick; fix round 8 had made it a copy of phaseJump1, the jump sound; fix round 7's thrusterFire_003 + spaceEngineSmall_000 mix is gone) | 0.36 s | Speed pad boost (rising sweep) |
+| sfx-warning.wav | OpenGameArt, Juhani Junkala "512 retro sound effects" (CC0) / sfx_alarm_loop6.wav, played twice (fix round 7); fix round 16: 6 dB tanh saturation + 6 dB high shelf at 2 kHz, peak -1 dBFS (logs/fix16/tools/make-sfx.py) | 1.02 s | Final-chain warning |
 | sfx-ui-button.wav | UI Audio / click1.ogg | 0.09 s | UI button click |
-| sfx-countdown.wav | Interface Sounds / bong_001.ogg | 0.12 s | Countdown tick (play 3× for 3-2-1) |
-| sfx-go.wav | Interface Sounds / confirmation_001.ogg | 0.29 s | "GO!" after the countdown |
+| sfx-countdown.wav | Interface Sounds / glass_001.ogg (fix round 16; was bong_001.ogg) | 0.28 s | Countdown tick (played 3× for 3-2-1, at rates 0.90 / 1.00 / 1.12) |
+| sfx-go.wav | Digital Audio / powerUp7.ogg, peak-normalised to -1 dBFS (fix round 16; was Interface Sounds / confirmation_001.ogg) | 0.52 s | "GO!" after the countdown |
 | sfx-stumble.wav | Digital Audio / lowDown.ogg | 0.78 s | Stumble / tripping on a BUG wall |
 | sfx-victory.wav | Music Jingles / jingles_NES00.ogg | 1.76 s | Victory fanfare (chiptune jingle) |
 | sfx-tally-tick.wav | Interface Sounds / tick_004.ogg, leading 24 ms of silence trimmed (fix round 10) | 0.034 s | Results tally count-up tick (pitch rises on the TOTAL) |
@@ -57,7 +57,10 @@ from the same pack if the mood doesn't fit (all 9 are CC0).
 
 None for the requested list — every requested sound has a CC0 file
 above. Notes:
-- The countdown is a single tick; play it 3× for 3-2-1, then sfx-go.
+- The countdown is a single tick; the game plays it 3× for 3-2-1 with a rising pitch, then sfx-go.
+- Fix round 16: the swapped files come from the same Kenney packs via the same
+  open-game-sfx-index mirror (CC0); the .ogg sources are kept in
+  logs/fix16/sfx/dl and the wavs are rebuilt by logs/fix16/tools/make-sfx.py.
 - sfx-go is a bonus file (not in the original ask) for the "GO!" beat.
 - The victory fanfare is a short chiptune jingle (1.76 s); if you want
   a longer brass-style fanfare, say so — Kenney's Music Jingles are
