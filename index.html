@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <title>Neon Runner</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23ff2a1a'/%3E%3Cpath d='M16 10 22 16 16 22 10 16z' fill='%2338e8ff'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-C1_Ew7r6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dp3MYBhf.css">
+  <script type="module" crossorigin src="./assets/index-C0J5q7q6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-KDg2T48A.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -72,20 +72,27 @@
       <header><span>NEON RUNNER</span><em>TRACK 01</em></header>
       <div class="panel-body">
         <h1 class="track-name">GLITCH CITY<small>// BUG SWEEP CIRCUIT</small></h1>
-        <dl class="specs">
-          <div><dt>LENGTH</dt><dd><span id="spec-length">2.64</span><small>KM</small></dd></div>
-          <div><dt>TARGETS</dt><dd id="spec-targets">23</dd></div>
-          <div><dt>BEST</dt><dd id="spec-best">--:--.--</dd></div>
-        </dl>
+        <div class="spec-row">
+          <dl class="specs">
+            <div><dt>LENGTH</dt><dd><span id="spec-length">2.64</span><small>KM</small></dd></div>
+            <div><dt>TARGETS</dt><dd id="spec-targets">23</dd></div>
+            <div><dt>BEST</dt><dd id="spec-best">--:--.--</dd></div>
+          </dl>
+          <button class="mute-btn" id="btn-mute-title" aria-label="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/><path class="x" d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>SOUND ON</span></button>
+        </div>
         <ul class="howto">
           <li><b>STEER</b>drag the left side</li>
           <li><b>ATTACK</b>as the ring closes on a target: dash + nitro charge</li>
           <li><b>NITRO</b>full bar &rarr; +100% speed for 2.5s</li>
           <li><b>PADS</b>+50% for 2.5s, stacks with nitro</li>
         </ul>
-        <div class="title-btns"><button id="btn-tutorial" class="cta alt">TUTORIAL</button><button id="btn-start" class="cta">START RUN<i></i></button><button class="mute-btn" id="btn-mute-title" aria-label="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/><path class="x" d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>SOUND ON</span></button></div>
+        <!-- fix round 12: Tech Fox style announcement banner + hexagonal buttons -->
+        <div class="tf-banner"><b>NEW</b><p><strong>TRACK UPDATE</strong><span>Big slopes · banked bends · the loop · split routes · launch ramp</span></p></div>
+        <div class="title-btns"><button id="btn-start" class="tf-btn tf-main"><span class="tf-face"><span class="tf-label">START RUN</span><i class="tf-chev"></i><i class="tf-chev"></i></span></button><button id="btn-tutorial" class="tf-btn tf-alt"><span class="tf-face"><span class="tf-label">TUTORIAL</span></span></button></div>
       </div>
     </div>
+    <!-- fix round 12: scrolling tips ticker (filled from src/titlefx.js titleTips) -->
+    <div class="tf-ticker" aria-hidden="true"><b>TIPS</b><div class="tf-track"><div class="tf-run" id="tf-run"></div></div></div>
   </section>
 
   <!-- HUD -->
