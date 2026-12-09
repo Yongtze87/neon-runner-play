@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <title>Neon Runner</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23ff2a1a'/%3E%3Cpath d='M16 10 22 16 16 22 10 16z' fill='%2338e8ff'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-BZkMkz1i.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BQcDh2cR.css">
+  <script type="module" crossorigin src="./assets/index-lC7LMPEA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-r5wMKziM.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -65,48 +65,130 @@
     </div>
   </section>
 
-  <!-- title -->
+  <!-- title (Endless-Era Lobby — ported from ui-revisit mockup; gold/gems header HELD) -->
   <section id="title" class="screen">
-    <div class="db-tag">NEON RUNNER // RUN DATABASE</div>
-    <div class="panel title-panel">
-      <header><span>NEON RUNNER</span><em>TRACK 01</em></header>
-      <div class="panel-body">
-        <h1 class="track-name">GLITCH CITY<small>// BUG SWEEP CIRCUIT</small></h1>
-        <div class="spec-row">
-          <dl class="specs">
-            <div><dt>LENGTH</dt><dd><span id="spec-length">2.64</span><small>KM</small></dd></div>
-            <div><dt>TARGETS</dt><dd id="spec-targets">23</dd></div>
-            <div><dt>BEST</dt><dd id="spec-best">--:--.--</dd></div>
-          </dl>
-          <button class="mute-btn" id="btn-mute-title" aria-label="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/><path class="x" d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>SOUND ON</span></button>
+    <div class="lobby-shell">
+      <header class="top-bar">
+        <div class="identity-group">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg><use href="#i-emblem"/></svg>
+          </div>
+          <span class="brand-title">NEON <b>RUNNER</b></span>
         </div>
-        <ul class="howto">
-          <li><b>STEER</b>drag the left side</li>
-          <li><b>ATTACK</b>as the ring closes on a target: dash + nitro charge</li>
-          <li><b>NITRO</b>full bar &rarr; +100% speed for 2.5s</li>
-          <li><b>PADS</b>+50% for 2.5s, stacks with nitro</li>
-        </ul>
-        <!-- fix round 12: Tech Fox style announcement banner + hexagonal buttons -->
-        <div class="tf-banner"><b>NEW</b><p><strong>TRACK UPDATE</strong><span>Big slopes · banked bends · the loop · split routes · launch ramp</span></p></div>
-        <div class="title-btns"><button id="btn-start" class="tf-btn tf-main"><span class="tf-face"><span class="tf-label">START RUN</span><i class="tf-chev"></i><i class="tf-chev"></i></span></button><button id="btn-tutorial" class="tf-btn tf-alt"><span class="tf-face"><span class="tf-label">TUTORIAL</span></span></button></div>
+
+        <div class="util-nav">
+          <button type="button" class="util-btn mute-btn" id="btn-mute-title" aria-pressed="false" aria-label="Sound ON">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+              <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path class="x" d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span class="sr-only">SOUND ON</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage">
+        <aside class="rail-left" aria-label="Personal Bests">
+          <section class="bests-card" aria-label="Best Runs">
+            <div class="bests-head">BEST RUNS</div>
+            <div class="best-row active" id="best-classic-row">
+              <span class="best-k">CLASSIC</span>
+              <span class="best-v" id="best-classic-val">--:--.--</span>
+            </div>
+            <div class="best-row" id="best-endless-row">
+              <span class="best-k">ENDLESS</span>
+              <span class="best-v" id="best-endless-val">-- m</span>
+            </div>
+          </section>
+        </aside>
+
+        <section class="showcase" aria-label="Selected hunter">
+          <div class="hero-figure-wrap">
+            <img id="hero-holo" class="hero-holo" alt="" />
+          </div>
+          <button type="button" class="hero-plate" id="btn-hero-plate" aria-haspopup="dialog" aria-label="Choose Hunter">
+            <span class="hero-plate-name" id="hero-name">STREET HUNTER</span>
+            <span class="hero-plate-tag" id="hero-tag"></span>
+          </button>
+        </section>
+
+        <section class="rail-right" aria-label="Run setup">
+          <div class="picker-stack">
+            <button type="button" class="trigger-btn" id="btn-pick-hunter" aria-haspopup="dialog" aria-label="Choose Hunter">
+              <span class="hunter-thumb" id="pick-hunter-thumb">
+                <img id="pick-hunter-img" src="assets/street-hunter.png" alt="" />
+              </span>
+              <span class="trigger-meta">
+                <span class="trigger-name" id="pick-hunter-name">Street Hunter</span>
+                <span class="trigger-sub" id="pick-hunter-sub">Instant Full Nitro · 30s CD</span>
+              </span>
+              <i class="trigger-arrow" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="trigger-btn" id="btn-pick-mode" aria-haspopup="dialog" aria-label="Choose Mode">
+              <span class="card-icon" id="pick-mode-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7l0-8z" fill="currentColor"/></svg>
+              </span>
+              <span class="trigger-meta">
+                <span class="trigger-name" id="pick-mode-name">Classic</span>
+                <span class="trigger-sub" id="pick-mode-sub">Glitch City · 20 targets</span>
+              </span>
+              <i class="trigger-arrow" aria-hidden="true"></i>
+            </button>
+
+            <button type="button" class="trigger-btn" id="btn-pick-track" aria-haspopup="dialog" aria-label="Choose Track">
+              <span class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 20 9 4h6l5 16M12 6v3m0 3v3m0 3v2M6.5 14h11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="trigger-meta">
+                <span class="trigger-name" id="pick-track-name">Glitch City</span>
+                <span class="trigger-sub" id="pick-track-sub">Bug Sweep Circuit</span>
+              </span>
+              <i class="trigger-arrow" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div class="cta-group">
+            <button type="button" class="tf-banner" id="btn-mode-banner" aria-haspopup="dialog" aria-label="New Endless Mode — Open Mode Chooser">
+              <b>NEW</b>
+              <p><strong>ENDLESS MODE</strong><i class="banner-arrow" aria-hidden="true"></i></p>
+            </button>
+
+            <div class="action-row">
+              <button type="button" id="btn-tutorial" class="tf-btn tf-alt">
+                <span class="tf-face"><span class="tf-label">TUTORIAL</span></span>
+              </button>
+              <button type="button" id="btn-start" class="tf-btn tf-main">
+                <span class="tf-face"><span class="tf-label">START RUN</span><i class="tf-chev"></i><i class="tf-chev"></i></span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Right-docked Chooser Modal (never covers the centre hunter's face) -->
+    <div class="modal-backdrop" id="lobby-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <header class="panel-header">
+          <span id="modal-title">CHOOSE</span>
+          <button type="button" class="modal-close-x" id="btn-modal-x" aria-label="Close">&times;</button>
+        </header>
+        <div class="modal-body">
+          <div class="modal-scroll-wrap" id="modal-scroll-wrap">
+            <div class="modal-options" id="modal-options"></div>
+            <div class="modal-scroll-fade" aria-hidden="true"></div>
+            <div class="modal-scroll-cue" id="modal-scroll-cue" aria-hidden="true"><span>MORE HUNTERS</span><i></i></div>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="tf-btn tf-alt" id="btn-modal-close">
+              <span class="tf-face"><span class="tf-label" id="modal-close-label">DONE</span></span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
-    <!-- fix round 13: hunter select, left of the title runner (filled by main.js) -->
-    <div class="hunter-card" id="hunter-card">
-      <header><span>HUNTER</span><em>SELECT</em></header>
-      <button class="hs-opt" data-hunter="man" aria-pressed="false"><b>STREET HUNTER</b><small>READY</small></button>
-      <button class="hs-opt" data-hunter="fox" aria-pressed="false"><b>FOX HUNTER</b><small>TAP TO LOAD</small></button>
-    </div>
-    <!-- procedural track: classic race or a random track (filled by main.js) -->
-    <div class="hunter-card track-card" id="track-card">
-      <header><span>TRACK</span><em id="track-seed">CLASSIC</em></header>
-      <button class="hs-opt" data-track="classic" aria-pressed="false"><b>CLASSIC</b><small>GLITCH CITY</small></button>
-      <button class="hs-opt" data-track="random" aria-pressed="false"><b>RANDOM</b><small>NEW TRACK EVERY RUN</small></button>
-      <!-- endless mode (round 2): runs until a fatal hit, a chain every 1000 m -->
-      <button class="hs-opt" data-track="endless" aria-pressed="false"><b>ENDLESS</b><small>CHAIN EVERY 1000 M</small></button>
-    </div>
-    <!-- fix round 12: scrolling tips ticker (filled from src/titlefx.js titleTips) -->
-    <div class="tf-ticker" aria-hidden="true"><b>TIPS</b><div class="tf-track"><div class="tf-run" id="tf-run"></div></div></div>
   </section>
 
   <!-- HUD -->
