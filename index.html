@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <title>Neon Runner</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 30 16 16 30 2 16z' fill='%23ff2a1a'/%3E%3Cpath d='M16 10 22 16 16 22 10 16z' fill='%2338e8ff'/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-Bqb7DLco.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C1DuT2Z6.css">
+  <script type="module" crossorigin src="./assets/index-BZkMkz1i.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BQcDh2cR.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -97,6 +97,14 @@
       <button class="hs-opt" data-hunter="man" aria-pressed="false"><b>STREET HUNTER</b><small>READY</small></button>
       <button class="hs-opt" data-hunter="fox" aria-pressed="false"><b>FOX HUNTER</b><small>TAP TO LOAD</small></button>
     </div>
+    <!-- procedural track: classic race or a random track (filled by main.js) -->
+    <div class="hunter-card track-card" id="track-card">
+      <header><span>TRACK</span><em id="track-seed">CLASSIC</em></header>
+      <button class="hs-opt" data-track="classic" aria-pressed="false"><b>CLASSIC</b><small>GLITCH CITY</small></button>
+      <button class="hs-opt" data-track="random" aria-pressed="false"><b>RANDOM</b><small>NEW TRACK EVERY RUN</small></button>
+      <!-- endless mode (round 2): runs until a fatal hit, a chain every 1000 m -->
+      <button class="hs-opt" data-track="endless" aria-pressed="false"><b>ENDLESS</b><small>CHAIN EVERY 1000 M</small></button>
+    </div>
     <!-- fix round 12: scrolling tips ticker (filled from src/titlefx.js titleTips) -->
     <div class="tf-ticker" aria-hidden="true"><b>TIPS</b><div class="tf-track"><div class="tf-run" id="tf-run"></div></div></div>
   </section>
@@ -114,6 +122,8 @@
     <div class="hud-tc">
       <div class="tc-label">DISTANCE</div>
       <div class="tc-val"><b id="hud-dist">0</b>M</div>
+      <!-- endless: the next milestone (its chain length, and the ring tempo once it speeds up) -->
+      <div class="tc-next" id="hud-next"></div>
     </div>
     <button class="hud-pause" id="btn-pause" aria-label="pause"><i></i><i></i></button>
 
@@ -137,6 +147,9 @@
     <div class="alert" id="alert"><i class="alert-red"></i><i class="ab t"></i><i class="ab b"></i><i class="ab l"></i><i class="ab r"></i>
       <div class="alert-banner"><i class="alert-chev r"></i><small>WARNING</small><b>FINAL BREAKOUT</b><em>LAST CHAIN · 5 TARGETS · DON'T MISS</em><i class="alert-chev l"></i></div></div>
     <div class="cliffcue" id="cliffcue"><b>CLIFF AHEAD</b><em>HIT ATTACK TO DASH ACROSS</em></div>
+    <!-- endless (round 2): milestone banner, cleared-chain bonus -->
+    <div class="msbanner" id="msbanner"><small id="ms-k">MILESTONE 1</small><b id="ms-d">1000 M</b><em id="ms-sub">CHAIN &times;3 INCOMING</em></div>
+    <div class="bonus" id="bonus"><small id="bonus-head">CHAIN CLEAR</small><b id="bonus-pts">+1,500</b><em id="bonus-sub">BONUS</em></div>
 
     <div class="stick" id="stick"><div class="stick-arc"></div><div class="stick-knob" id="stick-knob"></div></div>
     <div class="pad-zone" id="pad-zone"></div>
@@ -165,6 +178,21 @@
     </div>
   </section>
 
+  <!-- endless (round 2): fatal hit -> one revive per run -->
+  <section id="revive" class="screen">
+    <div class="panel revive-panel">
+      <header><span>CRASHED</span><em id="rv-why">BARRIER</em></header>
+      <div class="panel-body">
+        <div class="rv-dist"><span>DISTANCE</span><b id="rv-dist">0</b><small>M</small></div>
+        <div class="rv-btns">
+          <button class="cta" id="btn-revive"><svg class="rv-ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" class="rv-bg"/><circle cx="20" cy="20" r="16" class="rv-fg" id="rv-ring"/></svg>REVIVE<i></i></button>
+          <button class="cta ghost" id="btn-endrun">END RUN</button>
+        </div>
+        <p class="rv-note">ONE REVIVE PER RUN &middot; BACK TO JUST BEFORE THE HIT</p>
+      </div>
+    </div>
+  </section>
+
   <!-- results -->
   <section id="results" class="screen">
     <div class="db-tag">NEON RUNNER // RUN DATABASE</div>
@@ -174,7 +202,7 @@
         <!-- fix round 14: two contests, fastest clear (speed) and highest points -->
         <div class="res-duel">
           <div class="duel speed" id="duel-speed">
-            <dt>SPEED<small>CLEAR TIME</small></dt>
+            <dt id="res-speed-label">SPEED<small>CLEAR TIME</small></dt>
             <div class="big"><span class="rk pending" id="res-speedrank">&middot;</span><dd id="res-time">00:00.00</dd></div>
             <em>BEST <b id="res-best">--:--.--</b><span class="nb">NEW BEST</span></em>
           </div>
@@ -191,9 +219,9 @@
           <div class="sl"><dt>GOOD</dt><span>&times;<b id="res-good">0</b></span><dd id="pt-good">0</dd></div>
           <div class="sl"><dt>MISS</dt><span>&times;<b id="res-miss">0</b></span><dd id="pt-miss">0</dd></div>
           <div class="sl"><dt>CHAIN &times;2</dt><span>&times;<b id="res-chainhits">0</b></span><dd id="pt-chain">0</dd></div>
-          <div class="sl"><dt>TIME BONUS</dt><span id="res-par">PAR 02:30</span><dd id="pt-time">0</dd></div>
+          <div class="sl"><dt id="pt-time-label">TIME BONUS</dt><span id="res-par">PAR 02:30</span><dd id="pt-time">0</dd></div>
         </div>
-        <div class="res-extra"><span>TARGETS <b id="res-targets">0/20</b></span><span>NITRO <b id="res-nitro">0</b></span><span>PADS <b id="res-pads">0</b></span><span class="res-chain"><dt>FINAL CHAIN</dt><dd id="res-chain"></dd></span></div>
+        <div class="res-extra"><span>TARGETS <b id="res-targets">0/20</b></span><span>NITRO <b id="res-nitro">0</b></span><span>PADS <b id="res-pads">0</b></span><span class="res-chain"><dt id="res-chain-label">FINAL CHAIN</dt><dd id="res-chain"></dd></span></div>
         <div class="res-btns">
           <button class="cta" id="btn-again">RUN AGAIN<i></i></button>
           <button class="cta ghost" id="btn-title">TITLE</button>
