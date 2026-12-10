@@ -47,6 +47,31 @@ songs — loop them in the game.
 | bgm-race.mp3 | "Wicked beast" | 3:49 (229 s) | ~152 BPM (fastest of the 9-pack) | Race — fast electronic / cyberpunk |
 | bgm-calm.mp3 | "Simulation Unknown" | 2:36 (156 s) | ~81 BPM (slowest group) | Start screen + victory screen — calmer, shorter |
 
+## Aether City Audio Pack — Clean-Room Synthesized (CC0 1.0)
+
+**Original, clean-room synthesized for this project (Aether Audio Pack, 10 Dec 2026), dedicated CC0 1.0 (public domain).**
+All waveforms below are generated mathematically from scratch in Python (`numpy` / `scipy`, 44.1 kHz; SFX exported as 16-bit mono PCM `.wav`, BGM exported as 192 kbps stereo `.mp3`). No external samples, no copyrighted recordings, and no Mega Man / Capcom audio are used anywhere.
+
+### Aether BGM
+
+| File | Description | Duration | Tempo / Key | Game moment |
+|---|---|---|---|---|
+| bgm-aether.mp3 | Clean-room upper-sky electronic loop (airy sky pad, crystalline 16th-note arpeggio, driving bass, crisp kit, soaring lead, circular-wrapped shimmer delay, 2.2 kHz SFX pocket carve, 6 ms cosine loop-edge taper for click-free looping) | 2:40 (160.0 s) | 144 BPM, D Major / Lydian | Aether City race BGM (looping; ducked during 3-2-1 countdown) |
+
+### Aether Crystalline SFX
+
+| File | Description | Duration | Game moment |
+|---|---|---|---|
+| sfx-aether-countdown.wav | Bright crystalline glass chime (D6 fundamental + bell overtones, played at rates 0.90 / 1.00 / 1.12) | 0.28 s | Aether countdown tick (3-2-1) |
+| sfx-aether-go.wav | Sparkling upward crystal fanfare chord (D6 → F#6 → A6 → D7 + shimmer sweep) | 0.54 s | Aether "GO!" cue |
+| sfx-aether-target-hit.wav | Crisp prism impact (1600 → 920 Hz core + A6/D7 crystal overtones + 1.8–4.8 kHz shatter crackle) | 0.27 s | Aether target hit |
+| sfx-aether-perfect.wav | 3 ascending crystalline chimes (A5 → D6 → A6 + D7 halo) | 0.82 s | Aether "Perfect" feedback (loudest grade) |
+| sfx-aether-great.wav | 2 ascending crystalline chimes (F#5 → A5 + F#6 shimmer) | 0.66 s | Aether "Great" feedback (mid grade) |
+| sfx-aether-good.wav | 1 clean crystalline chime (D5 + bright D6 crystal harmonic) | 0.52 s | Aether "Good" feedback (lowest grade) |
+| sfx-aether-warning.wav | Crystalline final-chain beacon siren (A6 1760 Hz / D7 2349 Hz alternating every 0.5 s, 3 cycles) | 3.00 s | Aether final-chain warning |
+| sfx-aether-pad.wav | Fast upward prism sweep (880 → 3520 Hz) + crystal arpeggio sparkle + airy whoosh | 0.38 s | Aether speed pad boost |
+| sfx-aether-nitro.wav | Sky-prism ignition chord + rising 1.1–2.4 kHz harmonic turbine shimmer + 0.9–4.2 kHz air rush | 1.45 s | Aether nitro burst |
+
 Tempo was measured by onset-autocorrelation (rough estimate, may be
 off by a factor of 2); the relative ordering is what matters — Wicked
 beast is clearly the fastest track in the pack, Simulation Unknown among
