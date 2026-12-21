@@ -5734,7 +5734,7 @@ vec3 applyForestFogEnv(vec3 c, float wy){
         }
 
         gl_FragColor = vec4(applyForestFog(col, vW.y), 1.0);
-      }`})}function e3(){let e=n4(`forest`);return new U({uniforms:{uStone:{value:new B(`#343F3E`)},uTimber:{value:new B(`#2B1D14`)},uMoss:{value:new B(`#288044`)},uTex:{value:e.wall},uNorm:{value:e.wall.userData.normal},fogColor:K.fogColor,fogNear:K.fogNear,fogFar:K.fogFar},vertexShader:`
+      }`})}function e3(){let e=n4(`forest`);return new U({uniforms:{uStone:{value:new B(`#6E7F78`)},uTimber:{value:new B(`#6B4A2E`)},uMoss:{value:new B(`#288044`)},uTex:{value:e.wall},uNorm:{value:e.wall.userData.normal},fogColor:K.fogColor,fogNear:K.fogNear,fogFar:K.fogFar},vertexShader:`
       varying vec2 vUv; varying vec3 vW; varying vec3 vN; varying float vFogDepth;
       void main(){
         vUv = uv; vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xyz;
@@ -5755,10 +5755,14 @@ vec3 applyForestFogEnv(vec3 c, float wy){
         N = normalize(N + (T * nMap.x + B * nMap.y) * 0.55);
         float ndl = max(dot(N, ${Y4}), 0.0);
         float beam = smoothstep(0.70, 0.82, vUv.y);
-        vec3 col = mix(mix(uStone, wallTex, 0.72), uTimber, beam);
+        vec3 col = mix(mix(uStone, wallTex * 1.35, 0.72), uTimber, beam);
+        float post = smoothstep(0.10, 0.04, abs(fract(vUv.x * 0.125) - 0.5));
+        col = mix(col, uTimber * 1.25, post * 0.85);
+        float course = smoothstep(0.06, 0.02, abs(fract(vUv.y * 3.0) - 0.5));
+        col *= 1.0 - course * 0.25;
         float moss = smoothstep(0.55, 0.85, sin(vUv.x * 0.45) * 0.5 + 0.5) * smoothstep(0.25, 0.90, vUv.y);
-        col = mix(col, uMoss, moss * 0.45);
-        col *= (0.45 + 0.62 * ndl);
+        col = mix(col, uMoss * 1.3, moss * 0.55);
+        col *= (0.82 + 0.55 * ndl);
         gl_FragColor = vec4(applyForestFog(col, vW.y), 1.0);
       }`})}function t3(){return new U({uniforms:{uRoot:{value:new B(`#3E2819`)},uGold:{value:new B(`#E8B84B`)},fogColor:K.fogColor,fogNear:K.fogNear,fogFar:K.fogFar},vertexShader:`
       varying vec2 vUv; varying vec3 vW; varying float vFogDepth;
@@ -6119,10 +6123,14 @@ vec3 applyForestFogEnv(vec3 c, float wy){
       void main(){
         float post = smoothstep(0.18, 0.06, abs(fract(vW.z * 0.14) - 0.5));
         float lashing = smoothstep(0.08, 0.02, abs(fract(vW.z * 0.14) - 0.5));
-        vec3 col = mix(vec3(0.32, 0.22, 0.16), vec3(0.48, 0.38, 0.30), post);
-        col = mix(col, vec3(0.84, 0.68, 0.40), lashing * 0.72);
+        float plank = 0.85 + 0.3 * fract(vW.y * 2.2 + floor(vW.z * 0.14) * 0.37);
+        float seam = smoothstep(0.05, 0.01, abs(fract(vW.y * 2.2) - 0.5));
+        float grain = 0.92 + 0.16 * sin(vW.z * 22.0 + sin(vW.y * 9.0) * 2.0);
+        vec3 col = mix(vec3(0.45, 0.32, 0.22), vec3(0.66, 0.52, 0.38), post) * plank * grain;
+        col *= 1.0 - seam * 0.35;
+        col = mix(col, vec3(0.95, 0.76, 0.44), lashing * 0.8);
         float ndl = max(dot(vN, ${m3}), 0.0);
-        col *= (0.48 + 0.76 * ndl);
+        col *= (0.78 + 0.55 * ndl);
         gl_FragColor = vec4(applySkyFog(col, vW.y), 1.0);
       }`})}function S3(){return new U({uniforms:{time:K.time,fogColor:K.fogColor,fogNear:K.fogNear,fogFar:K.fogFar},vertexShader:`
       varying vec3 vW; varying float vFogDepth;
